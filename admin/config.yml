@@ -7,7 +7,7 @@
 # =====================================================================
 backend:
   name: github
-  repo: inukatalent-commits/ARCHIDAN-BUILD
+  repo: inukatalent-commits/ARCHIDANBUILD
   branch: main
 
 locale: fr

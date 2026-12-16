@@ -7,11 +7,11 @@
 # =====================================================================
 backend:
   name: github
-  repo: inukatalent-commits/ARCHIDAN-BUILD
+  repo: https://github.com/inukatalent-commits/ARCHIDAN-BUILD
   branch: main
 
 locale: fr
-site_url: https://VOTRE-SITE.netlify.app
+site_url: https://archidanbuild.netlify.app
 media_folder: /assets/images/uploads
 public_folder: /assets/images/uploads
 

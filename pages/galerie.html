@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/galerie.html
+  RÔLE    : Page Galerie : mosaïque de photos (rendus 3D et chantiers).
+  POUR MODIFIER : Photos : data/projets.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Découvrez les rendus 3D et les photos de chantier d'Archidan Build à Goma : villas, immeubles et réalisations récentes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Galerie : rendus 3D et chantiers à Goma | Archidan Build">
+<meta property="og:description" content="Découvrez les rendus 3D et les photos de chantier d'Archidan Build à Goma : villas, immeubles et réalisations récentes.">
+<meta property="og:url" content="https://archidanbuild.com/pages/galerie.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/galerie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Galerie : rendus 3D et chantiers à Goma | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/galerie.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Galerie : rendus 3D et chantiers à Goma | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="galerie" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1><span class="accent">Galerie</span></h1>
+  <p>Images de nos chantiers, de nos réalisations et de la vie de l'entreprise.</p>
+</div></div>
+
+<!-- ===== SECTION : gallery-filters ===== -->
+<section>
+  <div class="container">
+    <div class="filters" id="gallery-filters"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/projets.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/galerie.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

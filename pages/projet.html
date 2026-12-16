@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/projet.html
+  RÔLE    : Fiche d'un projet (reçoit ?id=N dans l'adresse) : galerie, description, autres réalisations.
+  POUR MODIFIER : Contenu du projet : data/projets.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Détail d'une réalisation d'Archidan Build à Goma : photos, type de projet, statut et lieu. Contactez-nous pour votre propre projet.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Détail du projet | Archidan Build à Goma">
+<meta property="og:description" content="Détail d'une réalisation d'Archidan Build à Goma : photos, type de projet, statut et lieu. Contactez-nous pour votre propre projet.">
+<meta property="og:url" content="https://archidanbuild.com/pages/projet.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/projets.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Détail du projet | Archidan Build à Goma">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/projet.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Détail du projet | Archidan Build à Goma</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="projets" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Autres réalisations ===== -->
+<section>
+  <div class="container">
+    <div class="detail" id="project-detail"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Autres réalisations ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Portfolio</span><h2>Autres réalisations</h2></div>
+      <a class="btn btn-outline btn-sm" href="projets.html">Tous les projets</a>
+    </div>
+    <div class="grid grid-3" id="other-projects"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/projets.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/projet.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

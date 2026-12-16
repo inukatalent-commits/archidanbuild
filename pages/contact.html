@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/contact.html
+  RÔLE    : Page Contact : coordonnées, formulaire (WhatsApp / e-mail), carte et questions fréquentes.
+  POUR MODIFIER : Coordonnées : data/site-config.js ; formulaire : balises <form> ci-dessous ; questions fréquentes : section « FAQ ».
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Contactez Archidan Build à Goma : devis construction, matériaux, formations. Téléphone, WhatsApp, email.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Contact et devis construction à Goma | Archidan Build">
+<meta property="og:description" content="Contactez Archidan Build à Goma : devis construction, matériaux, formations. Téléphone, WhatsApp, email.">
+<meta property="og:url" content="https://archidanbuild.com/pages/contact.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/services.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Contact et devis construction à Goma | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/contact.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Contact et devis construction à Goma | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="contact" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Parlons de votre <span class="accent">projet</span></h1>
+  <p>Devis, matériaux, formation ou collaboration : choisissez le moyen le plus simple pour nous joindre.</p>
+</div></div>
+
+<!-- ===== SECTION : Nous sommes à Goma ===== -->
+<section>
+  <div class="container contact-grid">
+
+    <div class="contact-side">
+      <span class="eyebrow">Nos coordonnées</span>
+      <h2>Nous sommes à Goma</h2>
+      <p class="lead">Réponse rapide par WhatsApp ou téléphone. Pour un devis, indiquez le type de projet et le lieu.</p>
+
+      <ul class="contact-cards">
+        <li><a class="ccard" data-wa="Bonjour Archidan Build, j'aimerais avoir des informations.">
+          <span class="cc-icon" data-i="whatsapp"></span>
+          <span><small>WhatsApp</small><strong data-site="phone-plain"></strong></span></a></li>
+        <li><a class="ccard" data-tel>
+          <span class="cc-icon" data-i="phone"></span>
+          <span><small>Téléphone</small><strong data-site="phone-plain"></strong></span></a></li>
+        <li><a class="ccard" data-mailto>
+          <span class="cc-icon" data-i="mail"></span>
+          <span><small>Email</small><strong data-site="email-plain"></strong></span></a></li>
+        <li><div class="ccard">
+          <span class="cc-icon" data-i="pin"></span>
+          <span><small>Adresse</small><strong data-site="address-plain"></strong></span></div></li>
+        <li data-site-block="hours"><div class="ccard">
+          <span class="cc-icon" data-i="clock"></span>
+          <span><small>Horaires</small><strong data-site="hours-plain"></strong></span></div></li>
+      </ul>
+
+      <div class="contact-social"><small>Suivez-nous</small><div id="contact-social"></div></div>
+    </div>
+
+    <form id="contact-form" class="card form-card" novalidate>
+      <h3>Envoyer un message</h3>
+      <p class="form-intro">Remplissez le formulaire : votre message s'ouvre prêt à envoyer dans WhatsApp ou votre messagerie.</p>
+
+      <div class="form-row">
+        <div class="field"><label for="name">Nom complet <b aria-hidden="true">*</b></label>
+          <input id="name" name="name" autocomplete="name" required>
+          <span class="err">Indiquez votre nom.</span></div>
+        <div class="field"><label for="phone">Téléphone / WhatsApp</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+243 …">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field"><label for="email">Adresse email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com">
+          <span class="err">Cette adresse email semble incorrecte.</span></div>
+        <div class="field"><label for="subject">Sujet <b aria-hidden="true">*</b></label>
+          <select id="subject" name="subject" required>
+            <option value="">Choisir…</option>
+            <option>Devis construction / rénovation</option>
+            <option>Conception et plans 3D</option>
+            <option>Matériaux de construction</option>
+            <option>Formation</option>
+            <option>Espace de travail</option>
+            <option>Autre demande</option>
+          </select>
+          <span class="err">Choisissez un sujet.</span></div>
+      </div>
+
+      <div class="field"><label for="message">Message <b aria-hidden="true">*</b></label>
+        <textarea id="message" name="message" required placeholder="Décrivez votre projet ou votre demande…"></textarea>
+        <span class="err">Écrivez quelques mots.</span></div>
+
+      <div class="form-actions">
+        <button class="btn btn-teal" type="submit" data-channel="wa"><span data-i="whatsapp"></span>Envoyer par WhatsApp</button>
+        <button class="btn btn-outline" type="submit" data-channel="mail"><span data-i="mail"></span>Envoyer par email</button>
+      </div>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== SECTION : Retrouvez-nous à Goma ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Localisation</span><h2>Retrouvez-nous à Goma</h2></div></div>
+    <div class="map-wrap">
+      <iframe title="Carte de Goma" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Goma,+Nord-Kivu,+RD+Congo&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Avant de nous écrire ===== -->
+<section>
+  <div class="container faq">
+    <div class="section-head"><div><span class="eyebrow">Questions fréquentes</span><h2>Avant de nous écrire</h2></div></div>
+    <details><summary>Comment obtenir un devis ?</summary><p>Décrivez votre projet (type de bâtiment, lieu, surface approximative) via le formulaire ou WhatsApp. Nous revenons vers vous avec une proposition.</p></details>
+    <details><summary>Comment m'inscrire à une formation ?</summary><p>Choisissez votre logiciel sur la page Formation, puis cliquez sur « S'inscrire » : un message pré-rempli est envoyé sur WhatsApp. Nous vous confirmons les dates et le paiement.</p></details>
+    <details><summary>Comment commander des matériaux ?</summary><p>Sur la page Boutique, cliquez sur « Demander le prix » du produit voulu, ou envoyez-nous votre liste complète pour un devis groupé.</p></details>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/contact.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+# =====================================================================
+# FICHIER : admin/config.yml
+# RÔLE    : configuration de l'administration (adresse-du-site/admin).
+#           Décrit les formulaires pour les projets, la boutique et les formations.
+# À FAIRE UNE FOIS : remplacer repo par « votre-compte-github/nom-du-depot »
+#           (le dépôt GitHub qui contient ce site) et branch par la branche publiée.
+# =====================================================================
+backend:
+  name: github
+  repo: VOTRE-COMPTE-GITHUB/NOM-DU-DEPOT
+  branch: main
+
+locale: fr
+site_url: https://VOTRE-SITE.netlify.app
+media_folder: /assets/images/uploads
+public_folder: /assets/images/uploads
+
+collections:
+  # ---------------------------------------------------------------- PROJETS
+  - name: projets
+    label: Projets (réalisations)
+    files:
+      - name: projets
+        label: Liste des projets
+        file: content/projets.json
+        format: json
+        media_folder: /assets/images/projets
+        public_folder: /assets/images/projets
+        fields:
+          - label: Projets
+            name: projets
+            widget: list
+            add_to_top: true
+            label_singular: projet
+            summary: "{{fields.title}}"
+            fields:
+              - {label: Identifiant (ne pas modifier), name: id, widget: hidden, required: false}
+              - {label: Titre, name: title, widget: string}
+              - {label: Catégorie, name: category, widget: select, options: [Construction, "Gros œuvre"], default: Construction}
+              - {label: Type (ex. Villa, Immeuble, Résidence), name: type, widget: string}
+              - {label: Statut, name: status, widget: select, options: ["Rendu 3D", "Chantier", "En finition", "Terminé"], default: "Chantier"}
+              - {label: Lieu, name: location, widget: string, default: Goma}
+              - {label: Résumé (1 phrase, affiché sur la carte), name: short, widget: string}
+              - {label: Description, name: description, widget: text}
+              - label: Photos et rendus
+                name: images
+                widget: list
+                label_singular: photo
+                summary: "{{fields.src}}"
+                fields:
+                  - {label: Image, name: src, widget: image}
+                  - {label: "Photo réelle de chantier ? (décochez pour un rendu 3D)", name: real, widget: boolean, default: true}
+
+  # ---------------------------------------------------------------- BOUTIQUE
+  - name: boutique
+    label: Boutique (produits)
+    files:
+      - name: produits
+        label: Liste des produits
+        file: content/produits.json
+        format: json
+        media_folder: /assets/images/produits
+        public_folder: /assets/images/produits
+        fields:
+          - label: Produits
+            name: produits
+            widget: list
+            add_to_top: true
+            label_singular: produit
+            summary: "{{fields.name}} — {{fields.category}}"
+            fields:
+              - {label: Nom du produit, name: name, widget: string}
+              - label: Catégorie
+                name: category
+                widget: select
+                options:
+                  - Gros œuvre
+                  - Maçonnerie
+                  - Toiture
+                  - Finition
+                  - Menuiserie
+                  - Plomberie
+                  - Électricité
+                  - Outillage
+                  - Quincaillerie
+              - {label: Unité (ex. Sac de 50 kg), name: unit, widget: string}
+              - {label: Prix (ou « Sur demande »), name: price, widget: string, default: "Sur demande"}
+              - {label: Photo, name: image, widget: image}
+              - {label: "Cadrage de la photo (cover = photo de scène, contain = produit sur fond blanc)", name: fit, widget: select, options: [cover, contain], default: cover}
+
+  # ---------------------------------------------------------------- FORMATIONS
+  - name: formations
+    label: Formations
+    files:
+      - name: formations
+        label: Liste des formations
+        file: content/formations.json
+        format: json
+        media_folder: /assets/images/formations
+        public_folder: /assets/images/formations
+        fields:
+          - label: Formations
+            name: formations
+            widget: list
+            label_singular: formation
+            summary: "{{fields.name}}"
+            fields:
+              - {label: Logiciel (nom court), name: name, widget: string}
+              - {label: Couleur, name: color, widget: string, hint: "Code couleur, ex. #c8372d"}
+              - {label: Logo, name: logo, widget: image}
+              - {label: Image de la formation, name: image, widget: image}
+              - {label: Titre complet, name: title, widget: string}
+              - {label: Durée, name: duration, widget: string, default: 1 mois}
+              - {label: Prix étudiant par mois (ex. 100$), name: student, widget: string}
+              - {label: Prix professionnel par mois (ex. 200$), name: pro, widget: string}
+              - {label: Niveau, name: level, widget: string}
+              - {label: Points du programme, name: points, widget: list, field: {label: Point, name: point, widget: string}}

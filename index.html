@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : index.html
+  RÔLE    : Page d'accueil : bandeau, outils maîtrisés, atouts, projets récents, activités, appel à contact.
+  POUR MODIFIER : Titre et chiffres clés dans le bandeau ; liste des outils dans la section « Les outils que nous maîtrisons » ; projets récents : data/projets.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Archidan Build à Goma : construction, rénovation, conception BIM 3D, matériaux de construction et formations. Demandez votre devis gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Archidan Build | Construction, BIM et formations à Goma">
+<meta property="og:description" content="Archidan Build à Goma : construction, rénovation, conception BIM 3D, matériaux de construction et formations. Demandez votre devis gratuit.">
+<meta property="og:url" content="https://archidanbuild.com/">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/services.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Archidan Build | Construction, BIM et formations à Goma">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+<title>Archidan Build | Construction, BIM et formations à Goma</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="accueil" data-root="">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Building the future with innovation ===== -->
+<section class="hero">
+  <!-- Diaporama d'arrière-plan : 6 images, changement toutes les 5 s (voir PARTIE 44 du CSS et pages/home.js) -->
+  <div class="hero-slider" aria-hidden="true">
+    <div class="hero-slide is-active"><img src="assets/images/heroes/hero.jpg" alt="" decoding="async"></div>
+    <div class="hero-slide"><img src="assets/images/heroes/services.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="hero-slide"><img src="assets/images/heroes/projets.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="hero-slide"><img src="assets/images/heroes/boutique.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="hero-slide"><img src="assets/images/heroes/galerie.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="hero-slide"><img src="assets/images/heroes/formation.jpg" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-dots" role="group" aria-label="Choisir l'image d'arrière-plan"><button type="button" aria-label="Image 1" class="is-active"><i></i></button><button type="button" aria-label="Image 2"><i></i></button><button type="button" aria-label="Image 3"><i></i></button><button type="button" aria-label="Image 4"><i></i></button><button type="button" aria-label="Image 5"><i></i></button><button type="button" aria-label="Image 6"><i></i></button></div>
+  <div class="container">
+    <h1>Building the future<br><span class="accent">with innovation</span></h1>
+    <p>Construction, rénovation, vente de matériaux et formation professionnelle : des solutions modernes et durables pour tous vos projets, à Goma et dans toute la région.</p>
+    <div class="actions">
+      <a class="btn btn-teal" href="pages/formation.html">Découvrir nos formations
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-glass" data-wa="Bonjour Archidan Build, je souhaite un devis pour mon projet.">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="#17b8aa" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.05-.2L2.4 9.4a1 1 0 0 0 .08 1.9l5.6 1.8 2 6.4a1 1 0 0 0 1.75.3l2.5-3.1 4.6 3.4a1 1 0 0 0 1.6-.6l3-16a1 1 0 0 0-.83-1.3zM9.7 13.4l8.6-6.6-6.9 8-.5 2.7-1.2-4.1z"/></svg>
+        Demander un devis</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>50+</strong><span>Projets réalisés</span></div>
+      <div class="stat"><strong>5+</strong><span>Années d'expérience</span></div>
+      <div class="stat"><strong data-count="courses">14</strong><span>Formations logicielles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Les outils que nous maîtrisons ===== -->
+<section class="section-dark">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Savoir-faire</span><h2>Les outils que nous maîtrisons</h2><p class="lead">Des logiciels professionnels pour concevoir, modéliser et visualiser vos projets avant la construction.</p></div></div>
+    <div class="grid grid-4 tools">
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-autocad.png" alt="Logo AutoCAD"></div><h3>AutoCAD</h3><p>Plans techniques et dessins 2D.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-archicad.png" alt="Logo Archicad"></div><h3>Archicad</h3><p>Conception architecturale BIM.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-revit.png" alt="Logo Revit"></div><h3>Revit</h3><p>Modélisation BIM avancée.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-sketchup.png" alt="Logo SketchUp"></div><h3>SketchUp</h3><p>Modélisation 3D rapide.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-lumion.png" alt="Logo Lumion"></div><h3>Lumion</h3><p>Rendus et animations 3D.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-vray.png" alt="Logo V-Ray"></div><h3>V-Ray</h3><p>Rendus photoréalistes.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-photoshop.png" alt="Logo Photoshop"></div><h3>Photoshop</h3><p>Retouche et présentation.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-illustrator.png" alt="Logo Illustrator"></div><h3>Illustrator</h3><p>Création graphique.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-rhino.png" alt="Logo Rhinoceros"></div><h3>Rhinoceros</h3><p>Modélisation 3D de précision.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-3dsmax.png" alt="Logo 3ds Max"></div><h3>3ds Max</h3><p>Modélisation et rendus 3D avancés.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-corona.png" alt="Logo Corona Render"></div><h3>Corona Render</h3><p>Rendus photoréalistes rapides.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-enscape.png" alt="Logo Enscape"></div><h3>Enscape</h3><p>Rendu temps réel intégré au BIM.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-twinmotion.png" alt="Logo Twinmotion"></div><h3>Twinmotion</h3><p>Visualisation 3D en temps réel.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-d5.png" alt="Logo D5 Render"></div><h3>D5 Render</h3><p>Rendus temps réel et ray tracing.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-blender.png" alt="Logo Blender"></div><h3>Blender</h3><p>Modélisation, animation et rendu 3D.</p></div>
+      <div class="card tool-card"><div class="icon icon-logo"><img src="assets/images/logos-logiciels/logo-grasshopper.png" alt="Logo Grasshopper"></div><h3>Grasshopper</h3><p>Conception paramétrique et générative.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Pourquoi nous choisir ? ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Nos atouts</span><h2>Pourquoi nous choisir ?</h2></div></div>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon" data-i="users"></div><h3>Communauté active</h3><p>Clients, apprenants et professionnels qui échangent et progressent ensemble.</p></div>
+      <div class="card"><div class="icon" data-i="graduation"></div><h3>Certification</h3><p>Des formations structurées avec une attestation qui valorise vos compétences.</p></div>
+      <div class="card"><div class="icon" data-i="rocket"></div><h3>Opportunités</h3><p>Les meilleurs profils peuvent être orientés vers des missions, stages ou collaborations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Nos projets récents ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Portfolio</span><h2>Nos projets récents</h2></div>
+      <a class="btn btn-outline btn-sm" href="pages/projets.html">Voir tous les projets</a>
+    </div>
+    <div class="grid grid-3" id="home-projects"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Ce que nous proposons ===== -->
+<section class="section-dark">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Activités</span><h2>Ce que nous proposons</h2></div></div>
+    <div class="grid grid-2 grid-mb-22">
+      <div class="card"><div class="icon" data-i="building"></div><h3>Construction & rénovation</h3><p>Villas, immeubles, bâtiments commerciaux : études, gros œuvre et finitions.</p></div>
+      <div class="card"><div class="icon" data-i="monitor"></div><h3>Espace de travail</h3><p>Un environnement moderne pour apprendre, créer et collaborer.</p></div>
+    </div>
+    <div class="grid grid-2">
+      <a class="card" href="pages/formation.html"><div class="icon" data-i="graduation"></div><h3>Formations</h3><p>Découvrez notre catalogue de formations pratiques.</p></a>
+      <a class="card" href="pages/boutique.html"><div class="icon" data-i="layers"></div><h3>Boutique</h3><p>Ciment, fer à béton, tôles, carrelage et tous vos matériaux de construction.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Parlons de votre projet ===== -->
+<section id="contact" class="section-dark">
+  <div class="container">
+    <div class="cta cta-wide">
+      <span class="eyebrow">Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Construction, matériaux, formation ou collaboration : décrivez-nous votre besoin, nous vous répondons rapidement.</p>
+      <div class="cta-actions">
+        <a class="btn btn-teal" href="pages/contact.html">Nous écrire</a>
+        <a class="btn btn-glass" data-wa="Bonjour Archidan Build, je souhaite un devis pour mon projet.">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data/site-config.js"></script>
+<script src="assets/js/data/projets.js"></script>
+<script src="assets/js/data/formations.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/icons.js"></script>
+<script src="assets/js/components/header.js"></script>
+<script src="assets/js/components/footer.js"></script>
+<script src="assets/js/components/lightbox.js"></script>
+<script src="assets/js/components/project-card.js"></script>
+<script src="assets/js/components/site-info.js"></script>
+<script src="assets/js/components/motion.js"></script>
+<script src="assets/js/pages/home.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

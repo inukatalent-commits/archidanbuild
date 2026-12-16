@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/services.html
+  RÔLE    : Page Services : les 8 services proposés (cartes cliquables vers les pages concernées).
+  POUR MODIFIER : Chaque service est une <a class="card svc-link"> ou une <div class="card"> dans la grille.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Conception, construction, rénovation, visualisation 3D, suivi de chantier et fourniture de matériaux à Goma.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Services de construction et conception | Archidan Build">
+<meta property="og:description" content="Conception, construction, rénovation, visualisation 3D, suivi de chantier et fourniture de matériaux à Goma.">
+<meta property="og:url" content="https://archidanbuild.com/pages/services.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/services.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Services de construction et conception | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/services.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Services de construction et conception | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="services" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Nos <span class="accent">services</span></h1>
+  <p>De l'étude à la livraison, Archidan Build vous accompagne à chaque étape de votre projet.</p>
+</div></div>
+
+<!-- ===== SECTION : contenu ===== -->
+<section>
+  <div class="container">
+    <div class="grid grid-3">
+      <a class="card svc-link" href="conception-bim.html"><div class="icon" data-i="ruler"></div><h3>Conception BIM</h3><p>Modélisation BIM, plans architecturaux et dessins techniques adaptés à votre projet.</p><span class="link-arrow">Découvrir →</span></a>
+      <a class="card svc-link" href="projets.html"><div class="icon" data-i="building"></div><h3>Construction</h3><p>Villas, immeubles et bâtiments commerciaux, du gros œuvre aux finitions.</p><span class="link-arrow">Découvrir →</span></a>
+      <div class="card"><div class="icon" data-i="hammer"></div><h3>Rénovation</h3><p>Réhabilitation, extension et modernisation de bâtiments existants.</p></div>
+      <a class="card svc-link" href="projets.html?filtre=3d"><div class="icon" data-i="cube"></div><h3>Visualisation 3D</h3><p>Rendus réalistes et animations pour visualiser votre projet avant les travaux.</p><span class="link-arrow">Découvrir →</span></a>
+      <a class="card svc-link" href="suivi-chantier.html"><div class="icon" data-i="clipboard"></div><h3>Suivi de chantier</h3><p>Pilotage, contrôle qualité et respect des délais et du budget.</p><span class="link-arrow">Découvrir →</span></a>
+      <a class="card svc-link" href="boutique.html"><div class="icon" data-i="layers"></div><h3>Fourniture de matériaux</h3><p>Matériaux de construction de qualité, disponibles dans notre boutique.</p><span class="link-arrow">Découvrir →</span></a>
+      <a class="card svc-link" href="formation.html"><div class="icon" data-i="graduation"></div><h3>Formation professionnelle</h3><p>AutoCAD, Archicad, Revit, SketchUp, Rhinoceros, 3ds Max, Lumion, V-Ray, Corona Render, Enscape, Twinmotion, D5 Render, Blender et bien d'autres.</p><span class="link-arrow">Découvrir →</span></a>
+      <div class="card"><div class="icon" data-i="monitor"></div><h3>Espace de travail</h3><p>Un lieu moderne pour travailler, apprendre et collaborer.</p></div>
+    </div>
+    <div class="cta cta-mt-48">
+      <h2>Un projet en tête ?</h2>
+      <p>Décrivez-nous votre besoin, nous vous répondons rapidement.</p>
+      <a class="btn btn-light" data-wa="Bonjour Archidan Build, j'aimerais avoir des informations sur vos services.">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

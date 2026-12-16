@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/formation.html
+  RÔLE    : Page Formation : organisation des sessions (tarifs d'inscription), catalogue des formations, atouts.
+  POUR MODIFIER : Section « Organisation » : texte HTML ci-dessous ; cartes de formation : data/formations.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Formations pratiques en logiciels du bâtiment et rendu 3D à Goma : AutoCAD, Archicad, Revit, SketchUp, Lumion, V-Ray, Blender et plus.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Formations AutoCAD, Revit, Archicad et 3D | Archidan Build">
+<meta property="og:description" content="Formations pratiques en logiciels du bâtiment et rendu 3D à Goma : AutoCAD, Archicad, Revit, SketchUp, Lumion, V-Ray, Blender et plus.">
+<meta property="og:url" content="https://archidanbuild.com/pages/formation.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/formation.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Formations AutoCAD, Revit, Archicad et 3D | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/formation.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Formations AutoCAD, Revit, Archicad et 3D | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="formation" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Nos <span class="accent">formations</span></h1>
+  <p>Apprenez les logiciels du bâtiment avec des formations pratiques, encadrées par des professionnels, à Goma.</p>
+</div></div>
+
+<!-- ===== SECTION : Des sessions pensées pour mieux apprendre ===== -->
+<section class="org" id="organisation">
+  <div class="container">
+    <div class="org-head">
+      <span class="eyebrow">Organisation</span>
+      <h2>Des sessions pensées pour mieux apprendre</h2>
+      <p class="lead">Nos formations se déroulent en groupes afin de garantir un apprentissage de qualité, davantage de pratique et un suivi efficace de chaque apprenant.</p>
+    </div>
+
+    <div class="org-grid">
+      <div class="org-approach">
+        <span>Notre approche</span>
+        <strong>Moins de théorie, plus de pratique guidée.</strong>
+      </div>
+
+      <article class="org-card org-pro">
+        <div class="org-top"><span class="org-tag">Professionnel</span><span class="org-kind">Premium</span></div>
+        <h3>Groupe réduit</h3>
+        <p>Sessions intensives avec un accompagnement personnalisé et un suivi rapproché.</p>
+        <div class="org-count"><b>10</b><span>participants par salle</span></div>
+        <div class="org-fee">
+          <small>Frais d’inscription</small>
+          <div><b>10$</b><span>Tarif professionnel</span></div>
+        </div>
+      </article>
+
+      <article class="org-card org-student">
+        <div class="org-top"><span class="org-tag">Étudiant</span><span class="org-kind">Accessible</span></div>
+        <h3>Groupe élargi</h3>
+        <p>Sessions adaptées à l’apprentissage collectif, dans une ambiance collaborative.</p>
+        <div class="org-count"><b>25</b><span>participants par salle</span></div>
+        <div class="org-fee">
+          <small>Frais d’inscription</small>
+          <div><b>5$</b><span>Tarif étudiant</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : courses ===== -->
+<section>
+  <div class="container">
+    <div class="grid grid-3" id="courses"></div>
+    <p class="pay-note">Les tarifs sont indiqués <strong>par mois de formation</strong>. Chaque mois se règle par tranches convenues après l'inscription ; les autres informations pratiques vous sont communiquées à l'inscription.</p>
+  </div>
+</section>
+
+<!-- ===== SECTION : contenu ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="card"><div class="icon" data-i="graduation"></div><h3>Attestation</h3><p>Une attestation valorise vos compétences à la fin de la formation.</p></div>
+      <div class="card"><div class="icon" data-i="wrench"></div><h3>Pratique</h3><p>Des exercices concrets sur de vrais projets de construction.</p></div>
+      <div class="card"><div class="icon" data-i="rocket"></div><h3>Opportunités</h3><p>Missions, stages et collaborations pour les meilleurs profils.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/formations.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/formation.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Publication sur Netlify : on génère les données du site à partir de content/*.json,
+# puis on publie le dossier tel quel (site statique).
+[build]
+  command = "npm install && node scripts/build-data.js"
+  publish = "."

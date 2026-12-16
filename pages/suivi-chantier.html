@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/suivi-chantier.html
+  RÔLE    : Page Suivi de chantier : étapes de réalisation et paiements par étape.
+  POUR MODIFIER : Étapes et pourcentages : data/suivi-chantier.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Suivi de chantier jusqu'à la remise des clés : étapes, contrôle qualité et pourcentages de paiement, avec Archidan Build à Goma.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Suivi de chantier à Goma | Archidan Build">
+<meta property="og:description" content="Suivi de chantier jusqu'à la remise des clés : étapes, contrôle qualité et pourcentages de paiement, avec Archidan Build à Goma.">
+<meta property="og:url" content="https://archidanbuild.com/pages/suivi-chantier.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/projets.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Suivi de chantier à Goma | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/suivi-chantier.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Suivi de chantier à Goma | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="services" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Suivi de <span class="accent">chantier</span></h1>
+  <p>Du premier jour jusqu’à la remise des clés, nous suivons vos travaux pas à pas.</p>
+</div></div>
+
+<!-- ===== SECTION : Un chantier suivi de A à Z ===== -->
+<section>
+  <div class="container">
+    <a class="back-link" href="services.html">← Tous les services</a>
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Notre accompagnement</span>
+        <h2>Un chantier suivi de A à Z</h2>
+        <p class="lead">Nous pilotons vos travaux depuis le premier jour jusqu’à la remise des clés : contrôle de la qualité, respect des délais et maîtrise du budget.</p>
+      </div>
+    </div>
+    <div class="grid grid-4 suivi-points">
+      <div class="card"><div class="icon" data-i="clipboard"></div><h3>Visites régulières</h3><p>Présence sur site pour vérifier l’avancement.</p></div>
+      <div class="card"><div class="icon" data-i="check"></div><h3>Contrôle qualité</h3><p>Vérification des travaux à chaque étape.</p></div>
+      <div class="card"><div class="icon" data-i="clock"></div><h3>Respect des délais</h3><p>Un planning suivi et ajusté si nécessaire.</p></div>
+      <div class="card"><div class="icon" data-i="users"></div><h3>Budget maîtrisé</h3><p>Des comptes rendus clairs pour éviter les surprises.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION : De la signature à la remise des clés ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Étapes et paiements</span>
+        <h2>De la signature à la remise des clés</h2>
+        <p class="lead">Le paiement est réparti en tranches, chacune liée à une étape du chantier. Vous savez toujours où en sont les travaux et ce qu’il reste à payer.</p>
+      </div>
+    </div>
+    <ol class="steps" id="suivi-steps"></ol>
+
+    <div class="split-wrap">
+      <h3>Répartition du paiement</h3>
+      <div class="split" id="suivi-split"></div>
+      <p class="price-note">Chaque tranche est réglée à la validation de l’étape correspondante.</p>
+    </div>
+
+    <div class="cta cta-mt-48">
+      <h2>Un chantier à confier ?</h2>
+      <p>Parlons de votre projet : nous vous présentons le planning et le détail des paiements.</p>
+      <div class="cta-actions">
+        <a class="btn btn-light" data-wa="Bonjour Archidan Build, je souhaite un suivi de chantier pour mon projet.">Demander un devis</a>
+        <a class="btn btn-outline" href="projets.html">Voir nos réalisations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/suivi-chantier.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/suivi-chantier.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

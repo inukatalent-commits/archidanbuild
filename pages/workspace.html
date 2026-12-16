@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/workspace.html
+  RÔLE    : Page Workspace : présentation de l'espace de travail et bouton de réservation.
+  POUR MODIFIER : Les 3 cartes et le bandeau « Réserver une place » sont écrits directement dans ce fichier.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Un espace moderne pour travailler, apprendre et collaborer au cœur de Goma. Contactez Archidan Build pour réserver votre place.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Espace de travail et coworking à Goma | Archidan Build">
+<meta property="og:description" content="Un espace moderne pour travailler, apprendre et collaborer au cœur de Goma. Contactez Archidan Build pour réserver votre place.">
+<meta property="og:url" content="https://archidanbuild.com/pages/workspace.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/workspace.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Espace de travail et coworking à Goma | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/workspace.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Espace de travail et coworking à Goma | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="workspace" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Espace de <span class="accent">travail</span></h1>
+  <p>Un environnement moderne pour apprendre, créer et collaborer, au cœur de Goma.</p>
+</div></div>
+
+<!-- ===== SECTION : Réserver une place ===== -->
+<section>
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="card"><div class="icon" data-i="monitor"></div><h3>Postes équipés</h3><p>Ordinateurs adaptés aux logiciels de conception et de rendu 3D.</p></div>
+      <div class="card"><div class="icon" data-i="wifi"></div><h3>Connexion internet</h3><p>Une connexion fiable pour travailler et se former sereinement.</p></div>
+      <div class="card"><div class="icon" data-i="users"></div><h3>Collaboration</h3><p>Un cadre pour échanger avec d'autres professionnels et apprenants.</p></div>
+    </div>
+    <div class="cta cta-mt-48">
+      <h2>Réserver une place</h2>
+      <p>Contactez-nous pour connaître les disponibilités et les tarifs.</p>
+      <a class="btn btn-light" data-wa="Bonjour Archidan Build, je souhaite réserver une place au workspace.">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

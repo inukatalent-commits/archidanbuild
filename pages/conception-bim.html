@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/conception-bim.html
+  RÔLE    : Page Conception BIM : prestations, tarifs estimatifs et rendus 3D.
+  POUR MODIFIER : Prestations et tarifs : data/conception-bim.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Modélisation BIM, conception architecturale, plans d'exécution, métrés et visualisation 3D à Goma. Demandez votre devis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Conception BIM et architecture à Goma | Archidan Build">
+<meta property="og:description" content="Modélisation BIM, conception architecturale, plans d'exécution, métrés et visualisation 3D à Goma. Demandez votre devis.">
+<meta property="og:url" content="https://archidanbuild.com/pages/conception-bim.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/services.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Conception BIM et architecture à Goma | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/conception-bim.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Conception BIM et architecture à Goma | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="services" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Conception <span class="accent">BIM</span></h1>
+  <p>De l’idée à la maquette numérique : des plans précis, fiables et prêts pour le chantier.</p>
+</div></div>
+
+<!-- ===== SECTION : Votre bâtiment, d’abord en maquette numérique ===== -->
+<section class="org bim-sec">
+  <div class="container">
+    <a class="back-link" href="services.html">← Tous les services</a>
+    <div class="org-head">
+      <span class="eyebrow">Le BIM, c’est quoi ?</span>
+      <h2>Votre bâtiment, d’abord en maquette numérique</h2>
+      <p class="lead">Le BIM (Building Information Modeling) est une maquette 3D intelligente qui regroupe les plans, les quantités et les informations techniques du projet. Résultat : moins d’erreurs, des coûts mieux maîtrisés et un chantier plus fluide.</p>
+    </div>
+    <!-- ===== SECTION : Grille tarifaire par standing (calculateur d'honoraires) ===== -->
+    <div class="tarif" id="tarifs">
+      <div class="org-head">
+        <span class="eyebrow">Grille tarifaire</span>
+        <h2>Estimez vos honoraires de conception</h2>
+        <p class="lead">Choisissez le standing de votre projet, indiquez la superficie : l'estimation s'affiche automatiquement. Ces tarifs concernent la <strong>conception architecturale / BIM</strong> uniquement, pas la construction.</p>
+      </div>
+      <div class="tarif-grid" id="bim-standings" role="radiogroup" aria-label="Standing du projet"></div>
+      <div class="tarif-calc">
+        <div class="tarif-field">
+          <label for="bim-surface">Superficie du projet (m²)</label>
+          <input id="bim-surface" type="text" inputmode="decimal" placeholder="Ex. 120" autocomplete="off">
+        </div>
+        <div class="tarif-result" id="bim-result" aria-live="polite">
+          <small>Honoraires estimatifs</small>
+          <strong>—</strong>
+          <span>Choisissez un standing et saisissez la superficie.</span>
+        </div>
+        <a class="btn bim2-btn tarif-quote" id="bim-quote" target="_blank" rel="noopener" href="#" aria-disabled="true">Demander un devis</a>
+      </div>
+      <p class="tarif-note">Estimation indicative des honoraires de conception architecturale / BIM. Le montant définitif est confirmé par devis, selon la complexité du projet. La construction n'est pas incluse.</p>
+    </div>
+
+    <div class="bim2-grid" id="bim-services"></div>
+    <p class="price-note">Les tarifs sont estimatifs et varient selon la surface et la complexité du projet. Demandez un devis gratuit.</p>
+    <div class="cta cta-mt-40">
+      <h2>Un projet à modéliser ?</h2>
+      <p>Décrivez-nous votre projet, nous vous répondons rapidement avec une proposition adaptée.</p>
+      <div class="cta-actions">
+        <a class="btn btn-light" data-wa="Bonjour Archidan Build, j’aimerais un devis pour la conception BIM de mon projet.">Demander un devis</a>
+        <a class="btn btn-outline" href="projets.html">Voir nos réalisations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/projets.js"></script>
+<script src="../assets/js/data/conception-bim.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/conception-bim.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

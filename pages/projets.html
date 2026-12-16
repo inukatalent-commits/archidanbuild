@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/projets.html
+  RÔLE    : Page Réalisations : tous les projets avec filtres.
+  POUR MODIFIER : Projets : data/projets.js.
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Découvrez les villas, immeubles et chantiers réalisés par Archidan Build à Goma, et demandez un devis pour votre projet.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Réalisations : villas et immeubles à Goma | Archidan Build">
+<meta property="og:description" content="Découvrez les villas, immeubles et chantiers réalisés par Archidan Build à Goma, et demandez un devis pour votre projet.">
+<meta property="og:url" content="https://archidanbuild.com/pages/projets.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/projets.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Réalisations : villas et immeubles à Goma | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/projets.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Réalisations : villas et immeubles à Goma | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="projets" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Nos <span class="accent">réalisations</span></h1>
+  <p>Découvrez les projets réalisés par Archidan Build.</p>
+</div></div>
+
+<!-- ===== SECTION : project-filters ===== -->
+<section>
+  <div class="container">
+    <div class="filters" id="project-filters"></div>
+    <div class="grid grid-3" id="all-projects"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/projets.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/projets.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

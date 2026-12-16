@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  FICHIER : pages/boutique.html
+  RÔLE    : Page Boutique : recherche, filtres et grille des matériaux de construction.
+  POUR MODIFIER : Produits : data/boutique.js. La grille se remplit toute seule (pages/boutique.js).
+  COMMENT ÇA MARCHE : ce fichier ne contient que la structure et les textes de la page.
+    - Style  → assets/css/style.css (partie de cette page, section « PAGES »)
+    - Code   → scripts chargés en bas de page (assets/js/…) ; main.js est toujours le dernier.
+    - L'en-tête (#site-header) et le pied de page (#site-footer) sont ajoutés par JavaScript.
+    - Le nom du <body data-page> sert à surligner le menu ; data-root indique le chemin vers la racine.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta name="description" content="Ciment, fer à béton, tôles, carrelage, plomberie et électricité à Goma. Demandez un prix ou un devis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Archidan Build">
+<meta property="og:title" content="Boutique de matériaux de construction | Archidan Build">
+<meta property="og:description" content="Ciment, fer à béton, tôles, carrelage, plomberie et électricité à Goma. Demandez un prix ou un devis.">
+<meta property="og:url" content="https://archidanbuild.com/pages/boutique.html">
+<meta property="og:image" content="https://archidanbuild.com/assets/images/heroes/boutique.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Boutique de matériaux de construction | Archidan Build">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archidanbuild.com/pages/boutique.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+<title>Boutique de matériaux de construction | Archidan Build</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="boutique" data-root="../">
+<div id="site-header"></div>
+
+<!-- ===== SECTION : Bandeau de titre de la page ===== -->
+<div class="page-hero"><div class="container">
+  <h1>Boutique de <span class="accent">matériaux</span></h1>
+  <p>Ciment, fer à béton, tôles, carrelage, plomberie, électricité : tout pour construire, disponible à Goma.</p>
+</div></div>
+
+<!-- ===== SECTION : Vous ne trouvez pas un matériau ? ===== -->
+<section>
+  <div class="container">
+    <div class="shop-search"><input id="shop-search" type="search" placeholder="Rechercher un produit (ciment, robinet, peinture…)" aria-label="Rechercher un produit"></div>
+    <div class="filters" id="shop-filters"></div>
+    <p class="shop-count" id="shop-count" aria-live="polite"></p>
+    <div class="grid grid-4" id="shop-grid"></div>
+    <div class="shop-more"><button class="btn btn-outline" id="shop-more" type="button" hidden></button></div>
+  </div>
+</section>
+
+<!-- ===== SECTION : Vous ne trouvez pas un matériau ? ===== -->
+<section class="section-alt">
+  <div class="container">
+    <div class="cta">
+      <h2>Vous ne trouvez pas un matériau ?</h2>
+      <p>Dites-nous ce qu'il vous faut, nous vous proposons un devis rapide.</p>
+      <a class="btn btn-light" data-wa="Bonjour Archidan Build, je souhaite un devis pour des matériaux de construction.">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../assets/js/data/site-config.js"></script>
+<script src="../assets/js/data/boutique.js"></script>
+<script src="../assets/js/core/utils.js"></script>
+<script src="../assets/js/core/icons.js"></script>
+<script src="../assets/js/components/header.js"></script>
+<script src="../assets/js/components/footer.js"></script>
+<script src="../assets/js/components/lightbox.js"></script>
+<script src="../assets/js/components/project-card.js"></script>
+<script src="../assets/js/components/site-info.js"></script>
+<script src="../assets/js/components/motion.js"></script>
+<script src="../assets/js/pages/boutique.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

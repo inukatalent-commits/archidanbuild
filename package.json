@@ -1,0 +1,7 @@
+{
+  "name": "archidan-build",
+  "private": true,
+  "description": "Site Archidan Build : site statique + administration des contenus",
+  "scripts": { "build": "node scripts/build-data.js" },
+  "dependencies": { "sharp": "^0.33.5" }
+}

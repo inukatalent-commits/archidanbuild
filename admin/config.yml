@@ -1,117 +1,155 @@
 # =====================================================================
-# FICHIER : admin/config.yml
-# RÔLE    : configuration de l'administration (adresse-du-site/admin).
-#           Décrit les formulaires pour les projets, la boutique et les formations.
-# À FAIRE UNE FOIS : remplacer repo par « votre-compte-github/nom-du-depot »
-#           (le dépôt GitHub qui contient ce site) et branch par la branche publiée.
+# FICHIER : admin/config.yml   (configuration de l'administration : /admin/)
+# RÔLE    : décrit les formulaires pour modifier les projets, la boutique,
+#           les formations et les coordonnées, sans toucher au code.
 # =====================================================================
 backend:
   name: github
   repo: inukatalent-commits/archidanbuild
   branch: main
 
-locale: fr
 site_url: https://archidanbuild.netlify.app
-media_folder: /assets/images/uploads
+display_url: https://archidanbuild.netlify.app
+
+# Images ajoutées via le CMS : rangées ici, réduites (max 1600 px) et converties en WebP.
+media_folder: assets/images/uploads
 public_folder: /assets/images/uploads
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
 
 collections:
-  # ---------------------------------------------------------------- PROJETS
+  # ------------------------------------------------------------------ PROJETS
   - name: projets
-    label: Projets (réalisations)
+    label: Projets (Réalisations)
+    label_singular: Projets
+    icon: construction
     files:
       - name: projets
         label: Liste des projets
         file: content/projets.json
         format: json
-        media_folder: /assets/images/projets
-        public_folder: /assets/images/projets
         fields:
           - label: Projets
+            label_singular: projet
             name: projets
             widget: list
             add_to_top: true
-            label_singular: projet
-            summary: "{{fields.title}}"
+            summary: "{{fields.title}} · {{fields.status}}"
+            hint: "Les 3 premiers de la liste apparaissent sur la page d'accueil. Les nouveaux projets s'ajoutent en haut."
             fields:
-              - {label: Identifiant (ne pas modifier), name: id, widget: hidden, required: false}
-              - {label: Titre, name: title, widget: string}
-              - {label: Catégorie, name: category, widget: select, options: [Construction, "Gros œuvre"], default: Construction}
-              - {label: Type (ex. Villa, Immeuble, Résidence), name: type, widget: string}
-              - {label: Statut, name: status, widget: select, options: ["Rendu 3D", "Chantier", "En finition", "Terminé"], default: "Chantier"}
-              - {label: Lieu, name: location, widget: string, default: Goma}
-              - {label: Résumé (1 phrase, affiché sur la carte), name: short, widget: string}
-              - {label: Description, name: description, widget: text}
-              - label: Photos et rendus
-                name: images
-                widget: list
-                label_singular: photo
-                summary: "{{fields.src}}"
-                fields:
-                  - {label: Image, name: src, widget: image}
-                  - {label: "Photo réelle de chantier ? (décochez pour un rendu 3D)", name: real, widget: boolean, default: true}
-
-  # ---------------------------------------------------------------- BOUTIQUE
-  - name: boutique
-    label: Boutique (produits)
-    files:
-      - name: produits
-        label: Liste des produits
-        file: content/produits.json
-        format: json
-        media_folder: /assets/images/produits
-        public_folder: /assets/images/produits
-        fields:
-          - label: Produits
-            name: produits
-            widget: list
-            add_to_top: true
-            label_singular: produit
-            summary: "{{fields.name}} — {{fields.category}}"
-            fields:
-              - {label: Nom du produit, name: name, widget: string}
+              - { label: Titre, name: title, widget: string }
               - label: Catégorie
                 name: category
                 widget: select
-                options:
-                  - Gros œuvre
-                  - Maçonnerie
-                  - Toiture
-                  - Finition
-                  - Menuiserie
-                  - Plomberie
-                  - Électricité
-                  - Outillage
-                  - Quincaillerie
-              - {label: Unité (ex. Sac de 50 kg), name: unit, widget: string}
-              - {label: Prix (ou « Sur demande »), name: price, widget: string, default: "Sur demande"}
-              - {label: Photo, name: image, widget: image}
-              - {label: "Cadrage de la photo (cover = photo de scène, contain = produit sur fond blanc)", name: fit, widget: select, options: [cover, contain], default: cover}
+                options: ["Construction", "Gros œuvre", "Rénovation", "Aménagement"]
+                default: "Construction"
+              - { label: "Type (ex. Villa, Immeuble…)", name: type, widget: string }
+              - label: Statut
+                name: status
+                widget: select
+                options: ["Rendu 3D", "Chantier", "En finition", "Terminé", "En cours"]
+                default: "Rendu 3D"
+              - { label: Lieu, name: location, widget: string, default: "Goma" }
+              - { label: "Résumé (une phrase, affiché sur la carte)", name: short, widget: text }
+              - { label: "Description complète", name: description, widget: text }
+              - { label: "Ce sont des photos réelles de chantier (sinon : rendus 3D)", name: chantier, widget: boolean, default: false }
+              - { label: "Images (la 1re est l'image principale)", name: images, widget: image, multiple: true }
 
-  # ---------------------------------------------------------------- FORMATIONS
+  # ----------------------------------------------------------------- BOUTIQUE
+  - name: boutique
+    label: Boutique (Produits)
+    label_singular: Boutique
+    icon: storefront
+    files:
+      - name: boutique
+        label: Catalogue des produits
+        file: content/boutique.json
+        format: json
+        fields:
+          - label: Produits
+            label_singular: produit
+            name: produits
+            widget: list
+            add_to_top: true
+            summary: "{{fields.name}} · {{fields.category}}"
+            fields:
+              - { label: "Nom du produit", name: name, widget: string }
+              - label: Catégorie
+                name: category
+                widget: select
+                options: ["Gros œuvre", "Maçonnerie", "Toiture", "Finition", "Menuiserie", "Plomberie", "Électricité", "Outillage", "Quincaillerie"]
+              - { label: "Unité de vente (ex. Sac de 50 kg)", name: unit, widget: string }
+              - { label: "Prix (ex. 12$ ou Sur demande)", name: price, widget: string, default: "Sur demande" }
+              - { label: Photo, name: image, widget: image }
+              - label: "Cadrage de la photo"
+                name: fit
+                widget: select
+                options:
+                  - { label: "Photo de scène (remplit le cadre)", value: cover }
+                  - { label: "Produit détouré sur fond blanc (entier)", value: contain }
+                default: cover
+
+  # --------------------------------------------------------------- FORMATIONS
   - name: formations
     label: Formations
+    label_singular: Formations
+    icon: school
     files:
       - name: formations
-        label: Liste des formations
+        label: Catalogue des formations
         file: content/formations.json
         format: json
-        media_folder: /assets/images/formations
-        public_folder: /assets/images/formations
         fields:
           - label: Formations
+            label_singular: formation
             name: formations
             widget: list
-            label_singular: formation
-            summary: "{{fields.name}}"
+            add_to_top: true
+            summary: "{{fields.name}} · {{fields.student}} / {{fields.pro}}"
             fields:
-              - {label: Logiciel (nom court), name: name, widget: string}
-              - {label: Couleur, name: color, widget: string, hint: "Code couleur, ex. #c8372d"}
-              - {label: Logo, name: logo, widget: image}
-              - {label: Image de la formation, name: image, widget: image}
-              - {label: Titre complet, name: title, widget: string}
-              - {label: Durée, name: duration, widget: string, default: 1 mois}
-              - {label: Prix étudiant par mois (ex. 100$), name: student, widget: string}
-              - {label: Prix professionnel par mois (ex. 200$), name: pro, widget: string}
-              - {label: Niveau, name: level, widget: string}
-              - {label: Points du programme, name: points, widget: list, field: {label: Point, name: point, widget: string}}
+              - { label: "Nom du logiciel", name: name, widget: string }
+              - { label: "Titre de la formation", name: title, widget: string }
+              - { label: "Couleur du logo", name: color, widget: color }
+              - { label: "Logo du logiciel", name: logo, widget: image, required: false }
+              - { label: "Image de la formation", name: image, widget: image, required: false }
+              - { label: Durée, name: duration, widget: string, default: "1 mois" }
+              - { label: "Prix étudiant par mois (ex. 100$)", name: student, widget: string }
+              - { label: "Prix professionnel par mois (ex. 200$)", name: pro, widget: string }
+              - label: Niveau
+                name: level
+                widget: select
+                options: ["Débutant", "Débutant à intermédiaire", "Débutant à avancé", "Intermédiaire", "Intermédiaire à avancé", "Avancé"]
+              - { label: "Points du programme", name: points, widget: list, label_singular: point, field: { label: Point, name: point, widget: string } }
+
+  # -------------------------------------------------------------- COORDONNÉES
+  - name: coordonnees
+    label: Coordonnées de l'entreprise
+    label_singular: Coordonnées
+    icon: call
+    files:
+      - name: site
+        label: Coordonnées et réseaux sociaux
+        file: content/site.json
+        format: json
+        fields:
+          - { label: "Nom de l'entreprise", name: name, widget: string }
+          - { label: Slogan, name: slogan, widget: string }
+          - { label: Ville, name: city, widget: string }
+          - { label: Adresse, name: address, widget: string }
+          - { label: Horaires, name: hours, widget: string, required: false }
+          - { label: Téléphone, name: phone, widget: string }
+          - { label: "Numéro WhatsApp (sans le + ni espaces)", name: whatsapp, widget: string }
+          - { label: "E-mail", name: email, widget: string }
+          - { label: YouTube (lien), name: youtube, widget: string, required: false }
+          - { label: Facebook (lien), name: facebook, widget: string, required: false }
+          - { label: Instagram (lien), name: instagram, widget: string, required: false }
+          - { label: TikTok (lien), name: tiktok, widget: string, required: false }
+          - { label: LinkedIn (lien), name: linkedin, widget: string, required: false }

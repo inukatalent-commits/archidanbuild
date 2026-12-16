@@ -1,295 +1,109 @@
 {
   "projets": [
     {
-      "id": 1,
+      "title": "Villa moderne en briques et bois",
       "category": "Construction",
       "type": "Villa",
       "status": "Rendu 3D",
       "location": "Goma",
-      "title": "Villa moderne en briques et bois",
       "short": "Villa contemporaine à étages : briques apparentes, bois et grandes baies vitrées.",
       "description": "Conception d'une villa moderne sur plusieurs niveaux : façade en briques apparentes, claustras en bois, garde-corps en verre, jardinières végétalisées et double garage couvert. Le projet associe confort, lumière naturelle et esthétique contemporaine.",
+      "chantier": false,
       "images": [
-        {
-          "src": "assets/images/projets/p1-1.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-2.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-3.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-4.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-5.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-6.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-7.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p1-8.jpg",
-          "real": false
-        }
+        "/assets/images/projets/p1-1.jpg",
+        "/assets/images/projets/p1-2.jpg",
+        "/assets/images/projets/p1-3.jpg",
+        "/assets/images/projets/p1-4.jpg",
+        "/assets/images/projets/p1-5.jpg",
+        "/assets/images/projets/p1-6.jpg",
+        "/assets/images/projets/p1-7.jpg",
+        "/assets/images/projets/p1-8.jpg"
       ]
     },
     {
-      "id": 2,
+      "title": "Immeuble résidentiel blanc à colonne de pierre",
       "category": "Construction",
       "type": "Immeuble résidentiel",
       "status": "En finition",
       "location": "Goma",
-      "title": "Immeuble résidentiel blanc à colonne de pierre",
       "short": "Immeuble résidentiel moderne avec balcons filants et colonne en pierre naturelle.",
       "description": "Immeuble résidentiel de plusieurs niveaux aux lignes sobres : volumes blancs, grands balcons avec garde-corps vitrés, colonne centrale en pierre naturelle et parking couvert. Les photos de chantier montrent l'avancement des finitions.",
+      "chantier": false,
       "images": [
-        {
-          "src": "assets/images/projets/p2-1.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p2-2.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p2-3.jpg",
-          "real": true
-        }
+        "/assets/images/projets/p2-1.jpg",
+        "/assets/images/projets/p2-2.jpg",
+        "/assets/images/projets/p2-3.jpg"
       ]
     },
     {
-      "id": 3,
+      "title": "Immeuble de standing à façade bordeaux",
       "category": "Construction",
       "type": "Immeuble de standing",
       "status": "Rendu 3D",
       "location": "Goma",
-      "title": "Immeuble de standing à façade bordeaux",
       "short": "Volumes en porte-à-faux, pierre naturelle, pergolas et lames bordeaux.",
       "description": "Immeuble de standing aux volumes en porte-à-faux : enduit clair, parements bordeaux, colonne de pierre naturelle, pergolas métalliques et grands garde-corps en verre. Cour pavée engazonnée et mur de clôture en pierre.",
+      "chantier": false,
       "images": [
-        {
-          "src": "assets/images/projets/p3-1.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p3-2.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p3-3.jpg",
-          "real": false
-        }
+        "/assets/images/projets/p3-1.jpg",
+        "/assets/images/projets/p3-2.jpg",
+        "/assets/images/projets/p3-3.jpg"
       ]
     },
     {
-      "id": 4,
+      "title": "Résidence à pergolas et jardinières",
       "category": "Construction",
       "type": "Résidence",
       "status": "Rendu 3D",
       "location": "Goma",
-      "title": "Résidence à pergolas et jardinières",
       "short": "Résidence à terrasses, pergolas noires et façade mêlant enduit clair et pierre.",
       "description": "Résidence contemporaine : grandes terrasses, pergolas métalliques noires, jardinières fleuries, façade mêlant enduit clair et parement de pierre, entourée de palmiers.",
+      "chantier": false,
       "images": [
-        {
-          "src": "assets/images/projets/p4-1.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p4-2.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p4-3.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p4-4.jpg",
-          "real": true
-        }
+        "/assets/images/projets/p4-1.jpg"
       ]
     },
     {
-      "id": 5,
+      "title": "Villa blanche et pierre",
       "category": "Construction",
       "type": "Villa",
       "status": "Rendu 3D",
       "location": "Goma",
-      "title": "Villa blanche et pierre",
       "short": "Villa à toit-terrasse, plafonds en bois, pierre de parement et garage fermé.",
       "description": "Villa moderne aux volumes blancs : toit-terrasse avec parement en pierre, balcons avec plafond en bois, jardinières, portail de garage et cour pavée.",
+      "chantier": false,
       "images": [
-        {
-          "src": "assets/images/projets/p5-1.jpg",
-          "real": false
-        }
+        "/assets/images/projets/p5-1.jpg"
       ]
     },
     {
-      "id": 6,
+      "title": "Entrepôt et chantier de structure",
       "category": "Gros œuvre",
       "type": "Entrepôt / gros œuvre",
       "status": "Chantier",
       "location": "Goma",
-      "title": "Entrepôt et chantier de structure",
       "short": "Entrepôt aux encadrements jaunes et chantier de structure en béton armé.",
       "description": "Réalisations de gros œuvre à Goma : entrepôt couvert de tôles avec encadrements jaunes et grandes portes, et suivi d'un chantier de structure en béton armé (poteaux, coffrages, échafaudages, ferraillage, blocs), ainsi que l'aménagement des abords : caniveaux, bordures, remblai et treillis soudé avant dallage.",
+      "chantier": true,
       "images": [
-        {
-          "src": "assets/images/projets/p6-1.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-2.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-3.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-4.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-5.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-6.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p6-7.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-8.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-9.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-10.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-11.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-12.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-13.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-14.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-15.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-16.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-17.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p6-18.jpg",
-          "real": true
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "category": "Construction",
-      "type": "Immeuble à usage mixte",
-      "status": "Chantier",
-      "location": "Goma",
-      "title": "Immeuble contemporain gris et bois : du rendu 3D au chantier",
-      "short": "Bâtiment à étages aux volumes en porte-à-faux, suivi de la fouille jusqu'au coulage des dalles.",
-      "description": "Projet d'immeuble contemporain à étages : volumes gris en porte-à-faux, plafonds en bois, parements de pierre naturelle, pergola blanche et palmiers. Les rendus 3D présentent la vision finale, tandis que les photos de chantier documentent chaque étape de la réalisation à Goma : fouilles et implantation des fondations, élévation des murs en blocs, coffrage et ferraillage des dalles, coulage du béton avec vibrateur, puis montage des étages côté rue.",
-      "images": [
-        {
-          "src": "assets/images/projets/p7-1.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p7-2.jpg",
-          "real": false
-        },
-        {
-          "src": "assets/images/projets/p7-3.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-4.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-5.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-6.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-7.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-8.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-9.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-10.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-11.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-12.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-13.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-14.jpg",
-          "real": true
-        },
-        {
-          "src": "assets/images/projets/p7-15.jpg",
-          "real": true
-        }
+        "/assets/images/projets/p6-1.jpg",
+        "/assets/images/projets/p6-2.jpg",
+        "/assets/images/projets/p6-3.jpg",
+        "/assets/images/projets/p6-4.jpg",
+        "/assets/images/projets/p6-5.jpg",
+        "/assets/images/projets/p6-6.jpg",
+        "/assets/images/projets/p6-7.jpg",
+        "/assets/images/projets/p6-8.jpg",
+        "/assets/images/projets/p6-9.jpg",
+        "/assets/images/projets/p6-10.jpg",
+        "/assets/images/projets/p6-11.jpg",
+        "/assets/images/projets/p6-12.jpg",
+        "/assets/images/projets/p6-13.jpg",
+        "/assets/images/projets/p6-14.jpg",
+        "/assets/images/projets/p6-15.jpg",
+        "/assets/images/projets/p6-16.jpg",
+        "/assets/images/projets/p6-17.jpg",
+        "/assets/images/projets/p6-18.jpg"
       ]
     }
   ]

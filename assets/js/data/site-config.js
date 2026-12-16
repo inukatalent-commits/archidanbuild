@@ -1,23 +1,35 @@
 /* =====================================================================
    FICHIER : assets/js/data/site-config.js
-   RÔLE    : Coordonnées de l'entreprise (téléphone, WhatsApp, e-mail, adresse, réseaux sociaux), utilisées dans l'en-tête, le pied de page, la page Contact et les boutons WhatsApp.
-   POUR MODIFIER : Changez les valeurs entre guillemets. Le numéro WhatsApp s'écrit SANS le « + » et sans espaces. Laissez un réseau vide ("") pour le masquer.
-   DONNÉES LUES PAR : components/header.js, components/footer.js, components/site-info.js, pages/contact.js.
-   ATTENTION : respectez la syntaxe (guillemets "...", virgules, accolades { }).
+   RÔLE    : Coordonnées de l'entreprise (SITE), lues depuis content/site.json.
+             Définit aussi l'outil CMS_LOAD, utilisé par les autres fichiers de données.
+   POUR MODIFIER : ne modifiez plus ce fichier. Connectez-vous à /admin/ → « Coordonnées ».
+   ATTENTION : si content/site.json est introuvable, les valeurs de secours ci-dessous
+               sont utilisées pour que le site continue de s'afficher.
    ===================================================================== */
 
-const SITE = {
+// Lit un fichier JSON du dossier content/ (chemin relatif à la racine du site).
+window.CMS_LOAD = function (file) {
+  try {
+    const root = new URL("../../../", document.currentScript ? document.currentScript.src : location.href);
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", new URL(file, root).href, false);
+    xhr.send();
+    if ((xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.responseText)) return JSON.parse(xhr.responseText);
+    console.error("CMS : fichier introuvable", file, xhr.status);
+  } catch (e) { console.error("CMS : lecture impossible", file, e); }
+  return null;
+};
+// Retire le « / » initial des chemins d'images enregistrés par le CMS.
+window.CMS_PATH = (p) => (p ? String(p).replace(/^\/+/, "") : p);
+
+const SITE = Object.assign({
   name: "Archidan Build",
   slogan: "Constructing the Future",
   city: "Goma, RD Congo",
-  address: "Goma, Nord-Kivu, RD Congo", // TODO : adresse exacte (avenue, quartier)
-  hours: "Lun – Sam : 8h – 17h",         // laisser vide ("") pour masquer
+  address: "Goma, Nord-Kivu, RD Congo",
+  hours: "Lun – Sam : 8h – 17h",
   phone: "+243 974 984 508",
-  whatsapp: "243974984508",             // numéro WhatsApp sans le +
+  whatsapp: "243974984508",
   email: "archidanbuildconstructingthefu@gmail.com",
-  youtube: "https://youtube.com/@archidanbuildconstructingthefu",
-  facebook: "https://www.facebook.com/profile.php?id=61585416454369",
-  instagram: "https://www.instagram.com/archidan_build",
-  tiktok: "https://www.tiktok.com/@archidan_build",
-  linkedin: "https://www.linkedin.com/in/archidan-build-constructing-the-future-3559b738b"
-};
+  youtube: "", facebook: "", instagram: "", tiktok: "", linkedin: ""
+}, CMS_LOAD("content/site.json") || {});

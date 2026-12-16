@@ -1,92 +1,20 @@
 /* =====================================================================
    FICHIER : assets/js/data/boutique.js
-   ⚠ FICHIER GÉNÉRÉ AUTOMATIQUEMENT à partir de content/*.json (scripts/build-data.js).
-   Ne le modifiez pas à la main : vos changements seraient écrasés à la prochaine publication.
-   Pour changer un contenu : utilisez l'administration (adresse-du-site/admin).
-   RÔLE    : Catalogue de la boutique : catégories (filtres) et produits (nom, catégorie, unité, prix, photo).
+   RÔLE    : Catalogue de la boutique (PRODUCTS) et filtres (CATEGORIES), lus depuis content/boutique.json.
+   POUR MODIFIER : ne modifiez plus ce fichier. Connectez-vous à /admin/ → « Boutique ».
    DONNÉES LUES PAR : pages/boutique.js.
+   NOTES   : l'ordre des filtres est celui de la liste ORDRE ci-dessous. Une catégorie absente de
+             cette liste est ajoutée à la fin (ajoutez-la aussi dans admin/config.yml pour pouvoir la choisir).
    ===================================================================== */
 
-// ===== BOUTIQUE : matériaux de construction =====
-const CATEGORIES = ["Tous","Gros œuvre","Maçonnerie","Toiture","Finition","Menuiserie","Plomberie","Électricité","Outillage","Quincaillerie"];
-const PRODUCTS = [
-  {"id":1,"name":"Fer à béton (6 à 16 mm)","category":"Gros œuvre","unit":"Barre de 12 m","price":"Sur demande","image":"assets/images/produits/fer-a-beton.jpg","fit":"cover"},
-  {"id":2,"name":"Ciment Portland 42,5","category":"Gros œuvre","unit":"Sac de 50 kg","price":"Sur demande","image":"assets/images/produits/ciment.jpg","fit":"cover"},
-  {"id":3,"name":"Acier à béton en botte","category":"Gros œuvre","unit":"Botte","price":"Sur demande","image":"assets/images/produits/acier-botte.jpg","fit":"contain"},
-  {"id":4,"name":"Armatures HA (barres nervurées)","category":"Gros œuvre","unit":"Barre / tonne","price":"Sur demande","image":"assets/images/produits/armatures-ha.jpg","fit":"cover"},
-  {"id":5,"name":"Treillis soudé","category":"Gros œuvre","unit":"Panneau","price":"Sur demande","image":"assets/images/produits/treillis-soude.jpg","fit":"cover"},
-  {"id":6,"name":"Fil d'attache (fil recuit)","category":"Gros œuvre","unit":"Rouleau / kg","price":"Sur demande","image":"assets/images/produits/fil-attache.jpg","fit":"contain"},
-  {"id":7,"name":"Ferraillage et ligature d'armatures","category":"Gros œuvre","unit":"Selon projet","price":"Sur demande","image":"assets/images/produits/ligature-armatures.jpg","fit":"cover"},
-  {"id":8,"name":"Armatures de ferraillage","category":"Gros œuvre","unit":"Selon projet","price":"Sur demande","image":"assets/images/produits/ferraillage-chantier.jpg","fit":"cover"},
-  {"id":9,"name":"Charpente métallique","category":"Gros œuvre","unit":"Selon projet","price":"Sur demande","image":"assets/images/produits/charpente-metallique.jpg","fit":"cover"},
-  {"id":10,"name":"Sable de construction","category":"Gros œuvre","unit":"Camion / tonne","price":"Sur demande","image":"assets/images/produits/sable.jpg","fit":"cover"},
-  {"id":11,"name":"Gravier concassé","category":"Gros œuvre","unit":"Camion / tonne","price":"Sur demande","image":"assets/images/produits/gravier.jpg","fit":"cover"},
-  {"id":12,"name":"Granulats et pierres concassées","category":"Gros œuvre","unit":"Camion / tonne","price":"Sur demande","image":"assets/images/produits/granulats-concasses.jpg","fit":"cover"},
-  {"id":13,"name":"Galets et gravier roulé","category":"Gros œuvre","unit":"Camion / tonne","price":"Sur demande","image":"assets/images/produits/galets.jpg","fit":"cover"},
-  {"id":14,"name":"Remblai en vrac","category":"Gros œuvre","unit":"Camion / tonne","price":"Sur demande","image":"assets/images/produits/remblai.jpg","fit":"cover"},
-  {"id":15,"name":"Tubes carrés et rectangulaires en acier","category":"Gros œuvre","unit":"Barre / pièce","price":"Sur demande","image":"assets/images/produits/tubes-acier.jpg","fit":"contain"},
-  {"id":16,"name":"Fers à béton nervurés","category":"Gros œuvre","unit":"Barre de 12 m","price":"Sur demande","image":"assets/images/produits/fers-nervures.jpg","fit":"contain"},
-  {"id":17,"name":"Briques et parpaings","category":"Maçonnerie","unit":"À l'unité / palette","price":"Sur demande","image":"assets/images/produits/briques.jpg","fit":"cover"},
-  {"id":18,"name":"Blocs de béton creux","category":"Maçonnerie","unit":"Pièce / palette","price":"Sur demande","image":"assets/images/produits/blocs-creux.jpg","fit":"cover"},
-  {"id":19,"name":"Pierres plates de parement","category":"Maçonnerie","unit":"m² / palette","price":"Sur demande","image":"assets/images/produits/pierres-plates.jpg","fit":"cover"},
-  {"id":20,"name":"Pavés","category":"Maçonnerie","unit":"m² / palette","price":"Sur demande","image":"assets/images/produits/paves.jpg","fit":"contain"},
-  {"id":21,"name":"Membranes et revêtements d'étanchéité","category":"Toiture","unit":"Rouleau / seau","price":"Sur demande","image":"assets/images/produits/etancheite-membranes.jpg","fit":"cover"},
-  {"id":22,"name":"Matériel d'étanchéité de toiture","category":"Toiture","unit":"Lot","price":"Sur demande","image":"assets/images/produits/etancheite-chantier.jpg","fit":"cover"},
-  {"id":23,"name":"Vis autoperceuses de toiture","category":"Toiture","unit":"Boîte / lot","price":"Sur demande","image":"assets/images/produits/vis-toiture.jpg","fit":"contain"},
-  {"id":24,"name":"Charpente et bois de coffrage","category":"Toiture","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/bois.jpg","fit":"cover"},
-  {"id":25,"name":"Membranes bitumineuses d'étanchéité","category":"Toiture","unit":"Rouleau","price":"Sur demande","image":"assets/images/produits/membranes-bitumineuses.jpg","fit":"contain"},
-  {"id":26,"name":"Tôles ondulées","category":"Toiture","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/toles.jpg","fit":"cover"},
-  {"id":27,"name":"Tuiles de toiture","category":"Toiture","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/tuiles.jpg","fit":"cover"},
-  {"id":28,"name":"Tôles de toiture colorées et profilées","category":"Toiture","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/toles-colorees.jpg","fit":"cover"},
-  {"id":29,"name":"Carrelage","category":"Finition","unit":"m²","price":"Sur demande","image":"assets/images/produits/carrelage.jpg","fit":"cover"},
-  {"id":30,"name":"Peinture intérieure et extérieure","category":"Finition","unit":"Seau 18 L","price":"Sur demande","image":"assets/images/produits/peinture.jpg","fit":"contain"},
-  {"id":31,"name":"Panneaux PVC aspect bois","category":"Finition","unit":"Panneau / lot","price":"Sur demande","image":"assets/images/produits/panneaux-pvc-bois.jpg","fit":"contain"},
-  {"id":32,"name":"Panneaux PVC blancs","category":"Finition","unit":"Panneau / lot","price":"Sur demande","image":"assets/images/produits/panneaux-pvc-blancs.jpg","fit":"contain"},
-  {"id":33,"name":"Faux plafond décoratif et éclairage LED","category":"Finition","unit":"Selon projet","price":"Sur demande","image":"assets/images/produits/faux-plafond.jpg","fit":"cover"},
-  {"id":34,"name":"Cloisons sèches (plaques et rails)","category":"Finition","unit":"Plaque / lot","price":"Sur demande","image":"assets/images/produits/cloisons-seches.jpg","fit":"cover"},
-  {"id":35,"name":"Peinture acrylique extérieure","category":"Finition","unit":"Pot / seau","price":"Sur demande","image":"assets/images/produits/peinture-acrylique-exterieure.jpg","fit":"contain"},
-  {"id":36,"name":"Peinture latex intérieure mate","category":"Finition","unit":"Seau 10 L","price":"Sur demande","image":"assets/images/produits/peinture-latex-interieure.jpg","fit":"contain"},
-  {"id":37,"name":"Peinture murale intérieure","category":"Finition","unit":"Seau 15 L","price":"Sur demande","image":"assets/images/produits/peinture-murale-15l.jpg","fit":"contain"},
-  {"id":38,"name":"Kit de peinture (rouleaux, pinceaux, spatule)","category":"Finition","unit":"Kit","price":"Sur demande","image":"assets/images/produits/kit-peinture.jpg","fit":"contain"},
-  {"id":39,"name":"Rouleaux, pinceaux et bacs de peinture","category":"Finition","unit":"Lot","price":"Sur demande","image":"assets/images/produits/rouleaux-pinceaux.jpg","fit":"contain"},
-  {"id":40,"name":"Marbre et granit en dalles","category":"Finition","unit":"Dalle / m²","price":"Sur demande","image":"assets/images/produits/marbre-granit.jpg","fit":"cover"},
-  {"id":41,"name":"Carreaux muraux et de sol","category":"Finition","unit":"m²","price":"Sur demande","image":"assets/images/produits/carreaux-salle-de-bain.jpg","fit":"cover"},
-  {"id":42,"name":"Plaques de plâtre","category":"Finition","unit":"Plaque","price":"Sur demande","image":"assets/images/produits/plaques-platre.jpg","fit":"contain"},
-  {"id":43,"name":"Peinture en pots et nuancier","category":"Finition","unit":"Pot","price":"Sur demande","image":"assets/images/produits/peinture-pots.jpg","fit":"contain"},
-  {"id":44,"name":"Portes intérieures en bois","category":"Menuiserie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/portes-bois-melamine.jpg","fit":"cover"},
-  {"id":45,"name":"Portes en bois à panneaux","category":"Menuiserie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/portes-bois-panneaux.jpg","fit":"cover"},
-  {"id":46,"name":"Contreplaqué","category":"Menuiserie","unit":"Panneau","price":"Sur demande","image":"assets/images/produits/contreplaque.jpg","fit":"contain"},
-  {"id":47,"name":"Châssis de fenêtres vitrés","category":"Menuiserie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/fenetres-chassis.jpg","fit":"cover"},
-  {"id":48,"name":"Fenêtres aluminium","category":"Menuiserie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/fenetres-aluminium.jpg","fit":"contain"},
-  {"id":49,"name":"Vitres et verre plat","category":"Menuiserie","unit":"m² / pièce","price":"Sur demande","image":"assets/images/produits/verre-plat.jpg","fit":"cover"},
-  {"id":50,"name":"Portes métalliques","category":"Menuiserie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/portes-metalliques.jpg","fit":"contain"},
-  {"id":51,"name":"Tuyaux et raccords PVC","category":"Plomberie","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/tuyaux-pvc.jpg","fit":"contain"},
-  {"id":52,"name":"Tuyaux et raccords PVC blancs","category":"Plomberie","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/pvc-blanc.jpg","fit":"cover"},
-  {"id":53,"name":"Tuyaux PVC pression et raccords","category":"Plomberie","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/pvc-pression.jpg","fit":"contain"},
-  {"id":54,"name":"Robinetterie de baignoire et douchette","category":"Plomberie","unit":"Jeu","price":"Sur demande","image":"assets/images/produits/robinetterie-baignoire.jpg","fit":"contain"},
-  {"id":55,"name":"Vannes, robinets d'arrêt et accessoires","category":"Plomberie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/vannes-accessoires.jpg","fit":"contain"},
-  {"id":56,"name":"Vannes et raccords en laiton","category":"Plomberie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/vannes-laiton.jpg","fit":"contain"},
-  {"id":57,"name":"Mitigeurs et robinets de salle de bain","category":"Plomberie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/mitigeurs-sdb.jpg","fit":"cover"},
-  {"id":58,"name":"Robinets de lavabo et d'évier","category":"Plomberie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/robinets-lavabo.jpg","fit":"contain"},
-  {"id":59,"name":"Accessoires de salle de bain","category":"Plomberie","unit":"Jeu","price":"Sur demande","image":"assets/images/produits/accessoires-sdb.jpg","fit":"contain"},
-  {"id":60,"name":"Tuyaux PVC gris (barres)","category":"Plomberie","unit":"Barre","price":"Sur demande","image":"assets/images/produits/pvc-gris-barres.jpg","fit":"contain"},
-  {"id":61,"name":"Tuyau souple d'eau","category":"Plomberie","unit":"Rouleau / mètre","price":"Sur demande","image":"assets/images/produits/tuyau-souple.jpg","fit":"contain"},
-  {"id":62,"name":"WC (cuvette et réservoir)","category":"Plomberie","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/wc.jpg","fit":"cover"},
-  {"id":63,"name":"Câbles, interrupteurs et prises","category":"Électricité","unit":"Rouleau / pièce","price":"Sur demande","image":"assets/images/produits/cables-prises.jpg","fit":"contain"},
-  {"id":64,"name":"Tableau électrique et disjoncteurs","category":"Électricité","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/tableau-electrique.jpg","fit":"cover"},
-  {"id":65,"name":"Câbles électriques (couronnes et tourets)","category":"Électricité","unit":"Rouleau / mètre","price":"Sur demande","image":"assets/images/produits/cables-rouleaux.jpg","fit":"cover"},
-  {"id":66,"name":"Interrupteurs et prises","category":"Électricité","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/interrupteurs-prises.jpg","fit":"cover"},
-  {"id":67,"name":"Coffret de distribution multi-rangées","category":"Électricité","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/coffret-distribution.jpg","fit":"cover"},
-  {"id":68,"name":"Bétonnière","category":"Outillage","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/betonniere.jpg","fit":"contain"},
-  {"id":69,"name":"Brouettes et pelles","category":"Outillage","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/brouette-pelle.jpg","fit":"cover"},
-  {"id":70,"name":"Pelles, houes et truelles","category":"Outillage","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/outils-terrassement.jpg","fit":"contain"},
-  {"id":71,"name":"Perforateur, meuleuse et accessoires","category":"Outillage","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/perforateur-meuleuse.jpg","fit":"contain"},
-  {"id":72,"name":"Perceuse à percussion et meuleuse","category":"Outillage","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/perceuse-meuleuse.jpg","fit":"contain"},
-  {"id":73,"name":"Caisse à outils de maçon","category":"Outillage","unit":"Kit","price":"Sur demande","image":"assets/images/produits/caisse-outils-macon.jpg","fit":"contain"},
-  {"id":74,"name":"Truelles, niveaux et équerres","category":"Outillage","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/truelles-niveaux.jpg","fit":"contain"},
-  {"id":75,"name":"Marteaux, limes et outils à main","category":"Outillage","unit":"Pièce","price":"Sur demande","image":"assets/images/produits/marteaux-limes.jpg","fit":"cover"},
-  {"id":76,"name":"Tournevis, clés et pinces","category":"Outillage","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/tournevis-cles.jpg","fit":"cover"},
-  {"id":77,"name":"Boulonnerie et fixations","category":"Quincaillerie","unit":"Pièce / lot","price":"Sur demande","image":"assets/images/produits/fixations.jpg","fit":"cover"},
-  {"id":78,"name":"Clous, vis et boulons","category":"Quincaillerie","unit":"Boîte / kg","price":"Sur demande","image":"assets/images/produits/clous-vis-boulons.jpg","fit":"contain"},
-  {"id":79,"name":"Serrures, poignées et charnières","category":"Quincaillerie","unit":"Jeu / pièce","price":"Sur demande","image":"assets/images/produits/serrures-poignees.jpg","fit":"contain"}
-];
+const PRODUCTS = ((CMS_LOAD("content/boutique.json") || {}).produits || []).map((p, i) => Object.assign({}, p, {
+  id: i + 1,
+  image: CMS_PATH(p.image),
+  fit: p.fit === "contain" ? "contain" : "cover",
+  price: p.price || "Sur demande",
+  unit: p.unit || ""
+}));
+
+const ORDRE = ["Gros œuvre", "Maçonnerie", "Toiture", "Finition", "Menuiserie", "Plomberie", "Électricité", "Outillage", "Quincaillerie"];
+const presentes = [...new Set(PRODUCTS.map(p => p.category))];
+const CATEGORIES = ["Tous", ...ORDRE.filter(c => presentes.includes(c)), ...presentes.filter(c => !ORDRE.includes(c))];

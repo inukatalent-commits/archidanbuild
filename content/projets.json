@@ -1,6 +1,24 @@
 {
   "projets": [
     {
+      "title": "Villa duplex en pierre volcanique et bois",
+      "category": "Construction",
+      "type": "Villa",
+      "status": "Rendu 3D",
+      "location": "Goma",
+      "short": "Villa contemporaine : pierre volcanique, bois, garde-corps vitrés et séjour en double hauteur.",
+      "description": "Conception d'une villa contemporaine alliant pierre volcanique, habillage bois et garde-corps vitrés. La cour pavée accueille un parking couvert ; à l'intérieur, un séjour en double hauteur s'ouvre sur un escalier suspendu et une mezzanine lumineuse.",
+      "chantier": false,
+      "images": [
+        "/assets/images/uploads/p8-1.webp",
+        "/assets/images/uploads/p8-2.webp",
+        "/assets/images/uploads/p8-3.webp",
+        "/assets/images/uploads/img-20261223-wa0024.webp",
+        "/assets/images/uploads/p8-4.webp",
+        "/assets/images/uploads/p8-5.webp"
+      ]
+    },
+    {
       "title": "Villa moderne en briques et bois",
       "category": "Construction",
       "type": "Villa",
